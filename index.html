@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>207 Analytix | Sales Simulator</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-left">
+    <span class="logo">207 Analytix</span>
+    <span class="nav-tag">Sales Simulator</span>
+  </div>
+  <div class="topbar-right">
+    <span id="scenario-badge" class="badge badge-baseline">Baseline</span>
+    <button class="btn btn-outline" onclick="saveScenario()">💾 Save Scenario</button>
+    <button class="btn btn-outline" onclick="loadScenarios()">📂 Load Saved</button>
+  </div>
+</nav>
+
+<div class="layout">
+
+  <!-- LEFT SIDEBAR: Controls -->
+  <aside class="sidebar">
+    <section class="card">
+      <h3>⚙️ Model Inputs</h3>
+      <p class="hint">Drag sliders or type values directly.</p>
+
+      <div class="control-group">
+        <label>Grant / Seed Funding ($)
+          <input type="number" id="inp-grant" value="75000" min="0" max="500000" step="5000" oninput="runSim()" />
+        </label>
+
+        <label>Commodity Price ($)
+          <input type="range" id="sl-commodity" min="300" max="1500" step="50" value="750" oninput="syncSlider('commodity');runSim()" />
+          <span class="val" id="val-commodity">$750</span>
+        </label>
+
+        <label>Partner Dashboard Price ($)
+          <input type="range" id="sl-partner" min="1000" max="5000" step="100" value="2200" oninput="syncSlider('partner');runSim()" />
+          <span class="val" id="val-partner">$2,200</span>
+        </label>
+
+        <label>White-Label Price ($)
+          <input type="range" id="sl-whitelabel" min="3000" max="15000" step="500" value="7500" oninput="syncSlider('whitelabel');runSim()" />
+          <span class="val" id="val-whitelabel">$7,500</span>
+        </label>
+
+        <label>Prompt Pilot Commission (%)
+          <input type="range" id="sl-pilot" min="5" max="35" step="1" value="20" oninput="syncSlider('pilot');runSim()" />
+          <span class="val" id="val-pilot">20%</span>
+        </label>
+
+        <label>Sales Agent Commission (%)
+          <input type="range" id="sl-sales" min="5" max="25" step="1" value="10" oninput="syncSlider('sales');runSim()" />
+          <span class="val" id="val-sales">10%</span>
+        </label>
+
+        <label>Target Market Pool (Westbrook 1300)
+          <input type="range" id="sl-market" min="100" max="2600" step="50" value="1300" oninput="syncSlider('market');runSim()" />
+          <span class="val" id="val-market">1,300</span>
+        </label>
+
+        <label>Monthly Projects Y1
+          <input type="range" id="sl-mpyy1" min="1" max="20" step="1" value="2" oninput="syncSlider('mpyy1');runSim()" />
+          <span class="val" id="val-mpyy1">2</span>
+        </label>
+
+        <label>Monthly Projects Y3
+          <input type="range" id="sl-mpyy3" min="2" max="40" step="1" value="9" oninput="syncSlider('mpyy3');runSim()" />
+          <span class="val" id="val-mpyy3">9</span>
+        </label>
+      </div>
+
+      <button class="btn btn-primary full-width" onclick="resetDefaults()">↺ Reset to Baseline</button>
+    </section>
+
+    <section class="card">
+      <h3>📐 Equations</h3>
+      <div id="eq-list"></div>
+    </section>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- KPI ROW -->
+    <div class="kpi-row">
+      <div class="kpi-card" id="kpi-y1">
+        <div class="kpi-label">Year 1 Revenue</div>
+        <div class="kpi-value" id="kpi-y1-rev">—</div>
+        <div class="kpi-sub" id="kpi-y1-net"></div>
+      </div>
+      <div class="kpi-card" id="kpi-y3">
+        <div class="kpi-label">Year 3 Revenue</div>
+        <div class="kpi-value" id="kpi-y3-rev">—</div>
+        <div class="kpi-sub" id="kpi-y3-net"></div>
+      </div>
+      <div class="kpi-card" id="kpi-y5">
+        <div class="kpi-label">Year 5 Revenue</div>
+        <div class="kpi-value" id="kpi-y5-rev">—</div>
+        <div class="kpi-sub" id="kpi-y5-net"></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">5-Year Cumulative</div>
+        <div class="kpi-value" id="kpi-total">—</div>
+        <div class="kpi-sub" id="kpi-breakeven"></div>
+      </div>
+    </div>
+
+    <!-- CHARTS -->
+    <div class="chart-grid">
+      <div class="chart-card wide">
+        <h4>Revenue by Year</h4>
+        <canvas id="chart-revenue"></canvas>
+      </div>
+      <div class="chart-card">
+        <h4>Year 1 Profit First Split</h4>
+        <canvas id="chart-pf-y1"></canvas>
+      </div>
+      <div class="chart-card">
+        <h4>Year 3 Profit First Split</h4>
+        <canvas id="chart-pf-y3"></canvas>
+      </div>
+    </div>
+
+    <!-- SEGMENT BREAKDOWN TABLE -->
+    <section class="card table-card">
+      <h4>📊 Revenue by Segment + Tier (Simulated)</h4>
+      <div class="table-scroll">
+        <table id="seg-table">
+          <thead>
+            <tr>
+              <th>Segment</th>
+              <th>Tier</th>
+              <th>Y1</th>
+              <th>Y2</th>
+              <th>Y3</th>
+              <th>Y4</th>
+              <th>Y5</th>
+              <th>5-Yr Total</th>
+            </tr>
+          </thead>
+          <tbody id="seg-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PROFIT FIRST PIPELINE -->
+    <section class="card">
+      <h4>🏦 Profit First Pipeline — All Years</h4>
+      <div class="table-scroll">
+        <table id="pf-table">
+          <thead>
+            <tr>
+              <th>Account</th>
+              <th>Priority</th>
+              <th>Allocation</th>
+              <th>Y1 ($)</th>
+              <th>Y3 ($)</th>
+              <th>Y5 ($)</th>
+            </tr>
+          </thead>
+          <tbody id="pf-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SAVED SCENARIOS -->
+    <section class="card" id="saved-section" style="display:none">
+      <h4>📂 Saved Scenarios</h4>
+      <div id="saved-list"></div>
+    </section>
+
+    <!-- GEMINI AI SUMMARY -->
+    <section class="card ai-card">
+      <h4>🤖 AI Sales Summary for Jacob</h4>
+      <div id="ai-summary">Loading analysis...</div>
+    </section>
+
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
