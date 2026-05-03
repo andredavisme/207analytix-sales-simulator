@@ -1,0 +1,232 @@
+{
+  "meta": {
+    "document_title": "207 Analytix — Business Model Report",
+    "prepared_for": "Jacob Hutton",
+    "purpose": "Sales Model Development",
+    "issued": "2026-05-03",
+    "version": "1.0.0",
+    "supabase_project_id": "hhyhulqngdkwsxhymmcd",
+    "repositories": [
+      "https://github.com/andredavisme/207analytix",
+      "https://github.com/andredavisme/alexandria-training-portal",
+      "https://github.com/andredavisme/207analytix-sales-simulator"
+    ]
+  },
+  "company": {
+    "name": "207 Analytix",
+    "tagline": "Local Intelligence. Global Scale. Human Driven.",
+    "description": "A regional data infrastructure and web application development company that deploys enterprise-grade data portals for local businesses using AI-augmented operators, while building a proprietary Digital Twin of Southern Maine.",
+    "headquarters": "Westbrook, ME",
+    "operating_regions": ["Westbrook, ME", "Cornish, ME", "Vancouver, BC"],
+    "phase": 1
+  },
+  "founders": [
+    {
+      "name": "André Maurice Davis",
+      "role": "Lead Operating Officer (LOO)",
+      "role_type": "founder",
+      "responsibilities": [
+        "Overall operations direction",
+        "System architecture oversight",
+        "Strategic direction",
+        "Prompt Pilot quality assurance",
+        "Client relationship management"
+      ]
+    },
+    {
+      "name": "Eraj Ismatulloev",
+      "role": "Lead Developer",
+      "role_type": "founder",
+      "responsibilities": [
+        "Owns Skunkworks R&D pipeline",
+        "Approves commoditization of new products",
+        "Technical architecture and deployment",
+        "Tool and application development"
+      ]
+    },
+    {
+      "name": "Jacob Hutton",
+      "role": "Lead Marketing Officer (LMO)",
+      "role_type": "founder",
+      "responsibilities": [
+        "Directs sales agents toward target neighborhood/industry cohorts",
+        "Manages lead pipeline and referral source tracking (how_did_you_hear)",
+        "Develops and integrates the sales model",
+        "Westbrook 1300 cohort strategy and targeting"
+      ]
+    }
+  ],
+  "team_roles": [
+    {
+      "role_type": "founder",
+      "role_title": "Founder",
+      "headcount_target": 3,
+      "reports_to": null,
+      "commission_pct": null
+    },
+    {
+      "role_type": "operator",
+      "role_title": "Prompt Pilot",
+      "tagline": "The assembly line worker of the digital economy",
+      "headcount_target": 3,
+      "reports_to": "founder",
+      "commission_pct": 20,
+      "responsibilities": [
+        "Manage 3 client projects per week using Golden Prompts + Perplexity + Supabase + GitHub",
+        "Execute projects through the 5-step transaction pipeline (populate → transform → categorize → awaitingreview → deliver)",
+        "Follow escalation protocol to prevent margin erosion",
+        "Earn Skunkworks Credits by hitting quota"
+      ],
+      "quota": "3 projects/week",
+      "skunkworks_unlock": "Hitting quota unlocks R&D project funding and royalty rights"
+    },
+    {
+      "role_type": "sales_agent",
+      "role_title": "Sales Agent",
+      "tagline": "The revenue generator of the ecosystem",
+      "headcount_target": 2,
+      "reports_to": "founder",
+      "commission_pct": 10,
+      "ote_range": "$80,000–$100,000",
+      "responsibilities": [
+        "Directed by Jacob (LMO) toward specific neighborhood/industry cohorts",
+        "Qualify and convert leads from the Westbrook 1300",
+        "Submit leads via leads table with neighborhood, how_did_you_hear, and service_tier",
+        "Earn bonuses for Research-Tier client conversions"
+      ]
+    },
+    {
+      "role_type": "accountant",
+      "role_title": "Accountant",
+      "headcount_target": 1,
+      "reports_to": "founder",
+      "commission_pct": null,
+      "responsibilities": [
+        "Oversees Profit First financial distribution",
+        "Manages 6-account allocation pipeline",
+        "Maintains financial account balances and allocations"
+      ]
+    }
+  ],
+  "product_tiers": [
+    {
+      "tier": "commodity",
+      "name": "The Commodity",
+      "description": "Standardized data intake portal; deployed in 3–5 days; client data flows into the Master Database.",
+      "pricing_model": "one_time",
+      "price_range_usd": { "min": 300, "max": 1500, "default": 750 },
+      "delivery_days": { "min": 3, "max": 5 },
+      "target_margin": 0.65
+    },
+    {
+      "tier": "subscription",
+      "name": "The Subscription",
+      "description": "Database-as-a-Service: hosting, updates, security, and monthly Health Reports.",
+      "pricing_model": "monthly_recurring",
+      "price_range_usd": { "min": 99, "max": 199, "default": 149 }
+    },
+    {
+      "tier": "consult",
+      "name": "The Consult",
+      "description": "High-tier data strategy engagement: historical analysis, regional benchmarking, and custom deliverables.",
+      "pricing_model": "custom_value_based",
+      "price_range_usd": { "min": 1000, "max": 15000 }
+    }
+  ],
+  "lead_tiers": [
+    { "service_tier": "discovery", "description": "Initial engagement; low-commitment entry point" },
+    { "service_tier": "standard", "description": "Full commodity deployment" },
+    { "service_tier": "premium", "description": "Commodity + subscription or consult bundle" }
+  ],
+  "financial_structure": {
+    "model": "Profit First",
+    "description": "All revenue enters the Income Account and is immediately distributed by priority across 6 dedicated accounts.",
+    "accounts": [
+      { "priority": 1, "name": "Tax Reserve",    "allocation_pct": 15, "purpose": "Compliance; non-negotiable first allocation" },
+      { "priority": 2, "name": "HOpEx",           "allocation_pct": 30, "purpose": "Prompt Pilot + Sales Agent commissions; the production engine is funded first" },
+      { "priority": 3, "name": "Operating Expenses", "allocation_pct": 15, "purpose": "Tools, hosting, Supabase, software infrastructure (~$350/mo fixed base)" },
+      { "priority": 4, "name": "Owner Pay",       "allocation_pct": 20, "purpose": "Founder compensation; paid after operators" },
+      { "priority": 5, "name": "Skunkworks R&D",  "allocation_pct": 10, "purpose": "Innovation budget; funds R&D projects pitched by Pilots and founders" },
+      { "priority": 6, "name": "Profit",          "allocation_pct": 10, "purpose": "Retained earnings / investor distributions" }
+    ],
+    "target_net_margin": 0.65,
+    "breakeven_monthly_projects": 20,
+    "capacity_target_monthly_projects": 36
+  },
+  "market_model": {
+    "name": "The Westbrook 1300",
+    "description": "The ~1,300 registered businesses in Westbrook, ME that constitute Phase 1's total addressable market.",
+    "total_addressable_market": 1300,
+    "phases": [
+      { "phase": 1, "region": "Westbrook, ME", "pool": 1300, "status": "active" },
+      { "phase": 2, "region": "Gorham, ME",    "pool": null, "status": "planned" },
+      { "phase": 3, "region": "Presumpscot Hub (Westbrook + Gorham)", "pool": null, "status": "planned" },
+      { "phase": 4, "region": "Sebago Gateway", "pool": null, "status": "future" },
+      { "phase": 5, "region": "Portland Perimeter", "pool": null, "status": "future" }
+    ],
+    "neighborhood_segments": [
+      { "zone": "City Center (Downtown)",     "share_pct": 35 },
+      { "zone": "Gateway Business District", "share_pct": 25 },
+      { "zone": "Industrial General",         "share_pct": 20 },
+      { "zone": "Residential / Rural",        "share_pct": 20 }
+    ],
+    "industry_segments": [
+      { "sector": "Professional & Tech",     "share_pct": 25 },
+      { "sector": "Manufacturing & Trades",  "share_pct": 20 },
+      { "sector": "Retail & Hospitality",    "share_pct": 20 },
+      { "sector": "Micro-Enterprise",        "share_pct": 20 },
+      { "sector": "Health & Social",         "share_pct": 15 }
+    ]
+  },
+  "lead_pipeline": [
+    { "step": 1, "stage": "Lead Intake",    "description": "Via 207analytix.com Connect form; stored in leads table with pitch_type, service_tier, budget_range, how_did_you_hear, neighborhood" },
+    { "step": 2, "stage": "Review",         "description": "LOO/LMO reviews; status: submitted → reviewed" },
+    { "step": 3, "stage": "Conversion",     "description": "Lead converted to businesses record; stage advances from prospect → active" },
+    { "step": 4, "stage": "Fulfillment",    "description": "Prompt Pilot assigned; project executed via Golden Prompt workflow; logged in skunkworks_sessions" },
+    { "step": 5, "stage": "QA & Delivery",  "description": "MODERATOR reviews; application_log transaction advances to deliver" },
+    { "step": 6, "stage": "Subscription",   "description": "Client moves to Stage 2 ($99–$199/mo); monthly Health Reports generated" }
+  ],
+  "production_pipeline": {
+    "transaction_lifecycle": ["populate", "transform", "categorize", "awaitingreview", "deliver"],
+    "actors": ["SYSTEM", "MODERATOR"],
+    "golden_prompts": {
+      "count": 7,
+      "description": "Versioned, categorized AI prompts; the intellectual property engine of the assembly line"
+    },
+    "skunkworks": {
+      "statuses": ["planning", "active", "commoditized", "archived"],
+      "session_types": ["research", "spec", "build", "qa", "review"],
+      "contributor_types": ["human", "agent", "external"]
+    }
+  },
+  "commoditized_products": [
+    {
+      "name": "Fitness Portal",
+      "description": "Multi-tenant employee wellness and reward platform",
+      "tables": ["fitness_tenants", "fitness_employees", "fitness_activity_logs", "fitness_reward_rules", "fitness_reward_events"]
+    },
+    {
+      "name": "Education / Training Portal (Alexandria)",
+      "description": "Full LMS with courses, modules, activities, and student tracking",
+      "tables": ["courses", "modules", "activities", "schools", "teachers", "students", "class_courses"]
+    },
+    {
+      "name": "Community Engagement Platform",
+      "description": "Live streaming + community interaction layer",
+      "tables": ["shows", "polls", "posts", "guests", "stream_links"]
+    }
+  ],
+  "key_metrics": {
+    "total_addressable_market": 1300,
+    "target_net_margin_per_project": "65%",
+    "breakeven_volume_monthly": 20,
+    "full_capacity_monthly": "36+",
+    "sales_agent_commission": "10% per project + Research-Tier bonuses",
+    "sales_agent_ote": "$80,000–$100,000",
+    "prompt_pilot_commission": "20% per QA-approved project",
+    "subscription_range": "$99–$199/month",
+    "service_tiers": ["discovery", "standard", "premium"],
+    "lead_source_tracking_field": "how_did_you_hear",
+    "cohort_targeting_fields": ["neighborhood", "industry"]
+  }
+}

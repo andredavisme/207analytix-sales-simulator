@@ -22,73 +22,73 @@
   </div>
 </nav>
 
+<!-- TAB NAV -->
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="showTab('simulator', this)">📊 Sales Simulator</button>
+  <button class="tab-btn" onclick="showTab('business-model', this)">🏢 Business Model</button>
+  <button class="tab-btn" onclick="showTab('westbrook', this)">📍 Westbrook 1300</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- TAB: SIMULATOR -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="tab-simulator" class="tab-content active">
 <div class="layout">
 
-  <!-- LEFT SIDEBAR: Controls -->
   <aside class="sidebar">
     <section class="card">
       <h3>⚙️ Model Inputs</h3>
       <p class="hint">Drag sliders or type values directly.</p>
-
       <div class="control-group">
         <label>Grant / Seed Funding ($)
           <input type="number" id="inp-grant" value="75000" min="0" max="500000" step="5000" oninput="runSim()" />
         </label>
-
         <label>Commodity Price ($)
           <input type="range" id="sl-commodity" min="300" max="1500" step="50" value="750" oninput="syncSlider('commodity');runSim()" />
           <span class="val" id="val-commodity">$750</span>
         </label>
-
-        <label>Partner Dashboard Price ($)
-          <input type="range" id="sl-partner" min="1000" max="5000" step="100" value="2200" oninput="syncSlider('partner');runSim()" />
-          <span class="val" id="val-partner">$2,200</span>
+        <label>Subscription Monthly Price ($)
+          <input type="range" id="sl-sub" min="99" max="499" step="10" value="149" oninput="syncSlider('sub');runSim()" />
+          <span class="val" id="val-sub">$149</span>
         </label>
-
-        <label>White-Label Price ($)
-          <input type="range" id="sl-whitelabel" min="3000" max="15000" step="500" value="7500" oninput="syncSlider('whitelabel');runSim()" />
+        <label>Consult / White-Label Price ($)
+          <input type="range" id="sl-whitelabel" min="1000" max="15000" step="500" value="7500" oninput="syncSlider('whitelabel');runSim()" />
           <span class="val" id="val-whitelabel">$7,500</span>
         </label>
-
         <label>Prompt Pilot Commission (%)
           <input type="range" id="sl-pilot" min="5" max="35" step="1" value="20" oninput="syncSlider('pilot');runSim()" />
           <span class="val" id="val-pilot">20%</span>
         </label>
-
         <label>Sales Agent Commission (%)
           <input type="range" id="sl-sales" min="5" max="25" step="1" value="10" oninput="syncSlider('sales');runSim()" />
           <span class="val" id="val-sales">10%</span>
         </label>
-
         <label>Target Market Pool (Westbrook 1300)
           <input type="range" id="sl-market" min="100" max="2600" step="50" value="1300" oninput="syncSlider('market');runSim()" />
           <span class="val" id="val-market">1,300</span>
         </label>
-
         <label>Monthly Projects Y1
           <input type="range" id="sl-mpyy1" min="1" max="20" step="1" value="2" oninput="syncSlider('mpyy1');runSim()" />
           <span class="val" id="val-mpyy1">2</span>
         </label>
-
         <label>Monthly Projects Y3
           <input type="range" id="sl-mpyy3" min="2" max="40" step="1" value="9" oninput="syncSlider('mpyy3');runSim()" />
           <span class="val" id="val-mpyy3">9</span>
         </label>
+        <label>Subscription Attach Rate (%)
+          <input type="range" id="sl-subrate" min="0" max="100" step="5" value="40" oninput="syncSlider('subrate');runSim()" />
+          <span class="val" id="val-subrate">40%</span>
+        </label>
       </div>
-
       <button class="btn btn-primary full-width" onclick="resetDefaults()">↺ Reset to Baseline</button>
     </section>
-
     <section class="card">
       <h3>📐 Equations</h3>
       <div id="eq-list"></div>
     </section>
   </aside>
 
-  <!-- MAIN CONTENT -->
   <main class="main-content">
-
-    <!-- KPI ROW -->
     <div class="kpi-row">
       <div class="kpi-card" id="kpi-y1">
         <div class="kpi-label">Year 1 Revenue</div>
@@ -112,10 +112,9 @@
       </div>
     </div>
 
-    <!-- CHARTS -->
     <div class="chart-grid">
       <div class="chart-card wide">
-        <h4>Revenue by Year</h4>
+        <h4>Revenue by Year — Three Tiers</h4>
         <canvas id="chart-revenue"></canvas>
       </div>
       <div class="chart-card">
@@ -128,61 +127,232 @@
       </div>
     </div>
 
-    <!-- SEGMENT BREAKDOWN TABLE -->
     <section class="card table-card">
       <h4>📊 Revenue by Segment + Tier (Simulated)</h4>
       <div class="table-scroll">
         <table id="seg-table">
           <thead>
-            <tr>
-              <th>Segment</th>
-              <th>Tier</th>
-              <th>Y1</th>
-              <th>Y2</th>
-              <th>Y3</th>
-              <th>Y4</th>
-              <th>Y5</th>
-              <th>5-Yr Total</th>
-            </tr>
+            <tr><th>Segment</th><th>Tier</th><th>Y1</th><th>Y2</th><th>Y3</th><th>Y4</th><th>Y5</th><th>5-Yr Total</th></tr>
           </thead>
           <tbody id="seg-tbody"></tbody>
         </table>
       </div>
     </section>
 
-    <!-- PROFIT FIRST PIPELINE -->
     <section class="card">
       <h4>🏦 Profit First Pipeline — All Years</h4>
       <div class="table-scroll">
         <table id="pf-table">
           <thead>
-            <tr>
-              <th>Account</th>
-              <th>Priority</th>
-              <th>Allocation</th>
-              <th>Y1 ($)</th>
-              <th>Y3 ($)</th>
-              <th>Y5 ($)</th>
-            </tr>
+            <tr><th>Account</th><th>Priority</th><th>Allocation</th><th>Y1 ($)</th><th>Y3 ($)</th><th>Y5 ($)</th></tr>
           </thead>
           <tbody id="pf-tbody"></tbody>
         </table>
       </div>
     </section>
 
-    <!-- SAVED SCENARIOS -->
     <section class="card" id="saved-section" style="display:none">
       <h4>📂 Saved Scenarios</h4>
       <div id="saved-list"></div>
     </section>
 
-    <!-- GEMINI AI SUMMARY -->
     <section class="card ai-card">
-      <h4>🤖 AI Sales Summary for Jacob</h4>
+      <h4>🤖 AI Sales Summary for Jacob Hutton (LMO)</h4>
       <div id="ai-summary">Loading analysis...</div>
     </section>
-
   </main>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- TAB: BUSINESS MODEL -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="tab-business-model" class="tab-content">
+  <div class="bm-layout">
+
+    <section class="bm-hero card">
+      <h2>207 Analytix</h2>
+      <p class="bm-tagline">Local Intelligence. Global Scale. Human Driven.</p>
+      <p>A regional data infrastructure and web application development company rooted in Westbrook, ME. We deploy enterprise-grade data portals for local businesses using AI-augmented operators while building a proprietary Digital Twin of Southern Maine.</p>
+    </section>
+
+    <div class="bm-grid">
+
+      <section class="card">
+        <h3>👥 Founding Team</h3>
+        <div class="founder-list">
+          <div class="founder-card">
+            <div class="founder-name">André Maurice Davis</div>
+            <div class="founder-title">Lead Operating Officer (LOO)</div>
+            <ul><li>Overall operations &amp; strategic direction</li><li>System architecture oversight</li><li>Prompt Pilot QA &amp; client relationships</li></ul>
+          </div>
+          <div class="founder-card">
+            <div class="founder-name">Eraj Ismatulloev</div>
+            <div class="founder-title">Lead Developer</div>
+            <ul><li>Owns Skunkworks R&amp;D pipeline</li><li>Approves commoditization of new products</li><li>Technical architecture &amp; deployment</li></ul>
+          </div>
+          <div class="founder-card">
+            <div class="founder-name">Jacob Hutton</div>
+            <div class="founder-title">Lead Marketing Officer (LMO)</div>
+            <ul><li>Directs sales agents to Westbrook 1300 cohorts</li><li>Manages lead pipeline &amp; referral tracking</li><li>Develops &amp; integrates the sales model</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>📦 Product Tiers</h3>
+        <div class="tier-list">
+          <div class="tier-card tier-commodity">
+            <div class="tier-badge">Tier 1 — Gateway</div>
+            <div class="tier-name">The Commodity</div>
+            <div class="tier-price">One-time fee · $300–$1,500</div>
+            <p>Standardized data intake portal. Deployed in 3–5 days. Data flows to Master Database. 65% target margin.</p>
+          </div>
+          <div class="tier-card tier-sub">
+            <div class="tier-badge">Tier 2 — Reliability</div>
+            <div class="tier-name">The Subscription</div>
+            <div class="tier-price">$99–$199 / month recurring</div>
+            <p>Database-as-a-Service: hosting, updates, security, and monthly Health Reports.</p>
+          </div>
+          <div class="tier-card tier-consult">
+            <div class="tier-badge">Tier 3 — Intelligence</div>
+            <div class="tier-name">The Consult</div>
+            <div class="tier-price">Custom / value-based · $1,000–$15,000</div>
+            <p>High-tier data strategy: historical analysis, regional benchmarking, and custom deliverables.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>🏦 Profit First Pipeline</h3>
+        <p class="hint">All revenue is distributed in priority order across 6 dedicated accounts.</p>
+        <div id="bm-pf-list"></div>
+      </section>
+
+      <section class="card">
+        <h3>⚙️ Team Roles</h3>
+        <div class="role-grid">
+          <div class="role-card">
+            <div class="role-title">Prompt Pilot (Operator)</div>
+            <div class="role-comm">20% commission per QA-approved project</div>
+            <ul>
+              <li>3 projects/week quota</li>
+              <li>Uses Golden Prompts library</li>
+              <li>Executes 5-step transaction pipeline</li>
+              <li>Unlocks Skunkworks Credits at quota</li>
+            </ul>
+          </div>
+          <div class="role-card">
+            <div class="role-title">Sales Agent</div>
+            <div class="role-comm">10% commission · OTE $80k–$100k</div>
+            <ul>
+              <li>Directed by Jacob (LMO) to cohorts</li>
+              <li>Qualifies &amp; converts Westbrook 1300 leads</li>
+              <li>Tracks referral source (how_did_you_hear)</li>
+              <li>Bonus for Research-Tier conversions</li>
+            </ul>
+          </div>
+          <div class="role-card">
+            <div class="role-title">Accountant</div>
+            <div class="role-comm">Fixed oversight role</div>
+            <ul>
+              <li>Manages Profit First distribution</li>
+              <li>Maintains 6-account allocation pipeline</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>🔬 Skunkworks R&amp;D Pipeline</h3>
+        <p>Owned by Eraj (Lead Developer). Internal experiments are proposed, budgeted, built, and either <strong>commoditized</strong> (added to the sellable catalog) or archived.</p>
+        <div class="pipeline-flow">
+          <span class="pipe-stage">Planning</span>
+          <span class="pipe-arrow">→</span>
+          <span class="pipe-stage">Active</span>
+          <span class="pipe-arrow">→</span>
+          <span class="pipe-stage pipe-commoditized">Commoditized</span>
+          <span class="pipe-arrow">→</span>
+          <span class="pipe-stage pipe-archived">Archived</span>
+        </div>
+        <p class="hint">Session types: research → spec → build → qa → review</p>
+        <h4 style="margin-top:1rem">Live Commoditized Products</h4>
+        <ul>
+          <li><strong>Fitness Portal</strong> — Multi-tenant employee wellness &amp; reward platform</li>
+          <li><strong>Alexandria Training Portal</strong> — Full LMS with courses, modules, and student tracking</li>
+          <li><strong>Community Engagement Platform</strong> — Live streaming + community interaction layer</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h3>🔄 Lead-to-Client Pipeline</h3>
+        <ol class="pipeline-steps">
+          <li><strong>Lead Intake</strong> — 207analytix.com Connect form; stored with pitch_type, service_tier, budget_range, how_did_you_hear, neighborhood</li>
+          <li><strong>Review</strong> — LOO/LMO reviews; status: submitted → reviewed</li>
+          <li><strong>Conversion</strong> — Lead → businesses record; stage: prospect → active</li>
+          <li><strong>Fulfillment</strong> — Prompt Pilot + Golden Prompt workflow; logged in skunkworks_sessions</li>
+          <li><strong>QA &amp; Delivery</strong> — MODERATOR review; application_log advances to <em>deliver</em></li>
+          <li><strong>Subscription</strong> — Client moves to Tier 2 ($99–$199/mo); monthly Health Reports generated</li>
+        </ol>
+      </section>
+
+      <section class="card bm-metrics">
+        <h3>📈 Key Metrics</h3>
+        <div class="metrics-grid">
+          <div class="metric"><span class="metric-val">1,300</span><span class="metric-lbl">Total Addressable Market (Phase 1)</span></div>
+          <div class="metric"><span class="metric-val">65%</span><span class="metric-lbl">Target Net Margin per Project</span></div>
+          <div class="metric"><span class="metric-val">20</span><span class="metric-lbl">Break-Even Projects/Month</span></div>
+          <div class="metric"><span class="metric-val">36+</span><span class="metric-lbl">Full Capacity Projects/Month</span></div>
+          <div class="metric"><span class="metric-val">10%</span><span class="metric-lbl">Sales Agent Commission</span></div>
+          <div class="metric"><span class="metric-val">$80k–$100k</span><span class="metric-lbl">Sales Agent OTE</span></div>
+          <div class="metric"><span class="metric-val">20%</span><span class="metric-lbl">Prompt Pilot Commission</span></div>
+          <div class="metric"><span class="metric-val">$99–$199</span><span class="metric-lbl">Monthly Subscription Range</span></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- TAB: WESTBROOK 1300 -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="tab-westbrook" class="tab-content">
+  <div class="bm-layout">
+    <section class="bm-hero card">
+      <h2>📍 The Westbrook 1300</h2>
+      <p class="bm-tagline">Phase 1 — Scarcity-Driven Community Saturation Model</p>
+      <p>The ~1,300 registered businesses in Westbrook, ME constitute Phase 1's total addressable market. This is deliberate community saturation — not growth for growth's sake.</p>
+    </section>
+    <div class="bm-grid">
+      <section class="card">
+        <h3>🗺️ Expansion Phases</h3>
+        <div id="phase-list"></div>
+      </section>
+      <section class="card">
+        <h3>🏘️ Neighborhood Segments</h3>
+        <canvas id="chart-neighborhoods" style="max-height:260px"></canvas>
+      </section>
+      <section class="card">
+        <h3>🏭 Industry Segments</h3>
+        <canvas id="chart-industries" style="max-height:260px"></canvas>
+      </section>
+      <section class="card">
+        <h3>🎯 Saturation Progress</h3>
+        <div class="sat-display">
+          <div class="sat-bar-wrap"><div class="sat-bar" id="sat-bar"></div></div>
+          <div id="sat-label" class="sat-label">0 / 1,300 businesses (0%)</div>
+        </div>
+        <p class="hint" style="margin-top:1rem">This bar updates live from the businesses table in Supabase.</p>
+        <div id="sat-breakdown" style="margin-top:1rem"></div>
+      </section>
+      <section class="card">
+        <h3>📊 Cohort Revenue Model</h3>
+        <p class="hint">Projected revenue if each neighborhood cohort reaches 10% penetration at Tier 1 commodity pricing ($750 avg).</p>
+        <div id="cohort-table-wrap"></div>
+      </section>
+    </div>
+  </div>
 </div>
 
 <script src="app.js"></script>
